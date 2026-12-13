@@ -417,35 +417,46 @@ Pega tu relato y define cómo quieres que se vean las imágenes.
 <div class="field">
 <label for="style">Estilo visual</label>
 <select id="style">
+
 <option value="cinematic photorealism, natural lighting and realistic details">
 Cinematográfico realista
 </option>
+
 <option value="cinematic horror, deep shadows, fog and unsettling atmosphere">
 Terror cinematográfico
 </option>
+
 <option value="high-quality 3D animated movie, detailed materials and expressive characters">
 Animación 3D
 </option>
+
 <option value="detailed digital illustration, dramatic composition and subtle brushwork">
 Ilustración digital
 </option>
+
 <option value="realistic documentary photography, natural ambient lighting and colors">
 Documental realista
 </option>
+
 <option value="epic fantasy, volumetric lighting, magical atmosphere and intricate details">
 Fantasía épica
 </option>
+
+<option value="biblical_cinematic">
+Estilo bíblico cinematográfico
+</option>
+
 </select>
 </div>
 
 <div class="field">
 <label for="character">Personaje principal / referencia de continuidad (opcional)</label>
-<input id="character" placeholder="Ej.: @character_master, motociclista con chaqueta negra">
+<input id="character" placeholder="Ej.: @character_master, hombre con túnica beige y manto marrón">
 </div>
 
 <div class="field">
 <label for="setting">Ambiente y época (opcional)</label>
-<input id="setting" placeholder="Ej.: carretera rural de Honduras, medianoche, lluvia">
+<input id="setting" placeholder="Ej.: antigua Judea, desierto, época del Antiguo Testamento">
 </div>
 
 <label class="checkrow">
@@ -616,6 +627,12 @@ const chunks = splitStory(story,n);
 const ratio = $('ratio').value;
 const style = $('style').value;
 
+const biblicalStyle = style === 'biblical_cinematic';
+
+const visualStyle = biblicalStyle
+? 'epic biblical cinematic film realism, historically inspired ancient Middle Eastern atmosphere, realistic materials and dramatic natural lighting'
+: style;
+
 const character = $('character').value.trim();
 const setting = $('setting').value.trim();
 
@@ -677,8 +694,18 @@ parts.push(
 );
 
 parts.push(
-`Visual style: ${style}. High detail, coherent lighting, believable anatomy, professional cinematic quality.`
+`Visual style: ${visualStyle}. High detail, coherent lighting, believable anatomy, professional cinematic quality.`
 );
+
+// ESTILO BÍBLICO EN INGLÉS
+
+if(biblicalStyle){
+
+parts.push(
+`BIBLICAL CINEMATIC VISUAL STYLE: Create an epic biblical movie atmosphere inspired by the historical world of the Old and New Testament. Ancient Middle Eastern architecture, stone villages, mud-brick houses, ancient Jerusalem, deserts, mountains, valleys, olive groves and biblical landscapes. Historically inspired robes, tunics, cloaks, sandals, head coverings and authentic ancient fabrics. Natural earthy colors, warm golden sunlight, dramatic clouds, atmospheric dust, volumetric lighting and emotionally powerful cinematic compositions. Respect the historical period and geographical setting of the story. Use historically appropriate ancient Middle Eastern appearance, architecture, objects and clothing. No modern objects, no modern architecture, no contemporary clothing, no medieval European castles, no fantasy armor and no anachronistic elements.`
+);
+
+}
 
 if(noText){
 
@@ -739,8 +766,18 @@ parts.push(
 );
 
 parts.push(
-`Estilo visual: ${style}. Alto nivel de detalle, iluminación coherente, anatomía natural y calidad cinematográfica profesional.`
+`Estilo visual: ${visualStyle}. Alto nivel de detalle, iluminación coherente, anatomía natural y calidad cinematográfica profesional.`
 );
+
+// ESTILO BÍBLICO EN ESPAÑOL
+
+if(biblicalStyle){
+
+parts.push(
+`ESTILO VISUAL BÍBLICO CINEMATOGRÁFICO: Crea una atmósfera de película bíblica épica inspirada en el mundo histórico del Antiguo y Nuevo Testamento. Arquitectura antigua de Oriente Medio, aldeas de piedra, casas de adobe, Jerusalén antigua, desiertos, montañas, valles, olivares y paisajes bíblicos. Túnicas, mantos, capas, sandalias, prendas de lino y vestimentas de época históricamente inspiradas. Colores naturales y terrosos, luz solar dorada, nubes dramáticas, polvo atmosférico, iluminación volumétrica y composiciones cinematográficas emocionalmente poderosas. Respeta la época histórica y el contexto geográfico de la historia. Utiliza apariencia, arquitectura, objetos y vestimentas apropiados para la antigüedad de Oriente Medio. Sin objetos modernos, arquitectura moderna, ropa contemporánea, castillos medievales europeos, armaduras fantásticas ni elementos fuera de época.`
+);
+
+}
 
 if(noText){
 
@@ -900,6 +937,7 @@ showToast('Prompt copiado correctamente');
 
 // =====================================
 // COPIAR TODOS LOS PROMPTS
+// SIN LÍNEAS DECORATIVAS
 // =====================================
 
 $('copyAll').addEventListener('click',()=>{
@@ -908,7 +946,7 @@ const text = prompts.map((p,i)=>{
 
 return `ESCENA ${i+1}\n\n${p}`;
 
-}).join('\n\n--------------------\n\n');
+}).join('\n\n');
 
 copyText(text);
 
@@ -916,6 +954,7 @@ copyText(text);
 
 // =====================================
 // DESCARGAR TXT
+// SIN LÍNEAS ENTRE ESCENAS
 // =====================================
 
 $('download').addEventListener('click',()=>{
@@ -924,7 +963,7 @@ const text = prompts.map((p,i)=>{
 
 return `ESCENA ${i+1}\n\n${p}`;
 
-}).join('\n\n--------------------\n\n');
+}).join('\n\n');
 
 const blob = new Blob(
 [text],
