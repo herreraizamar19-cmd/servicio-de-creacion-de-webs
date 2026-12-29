@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flow Storyboard — Generador de prompts</title>
+
 <style>
 :root{
 --bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#2b3954;
@@ -13,13 +15,15 @@
 *{box-sizing:border-box}
 body{
 margin:0;background:radial-gradient(ellipse at top,#172344 0%,var(--bg) 58%);
-font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;
+font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+color:var(--text);min-height:100vh;
 }
 .wrap{max-width:1200px;margin:auto;padding:28px 18px 50px}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
 .brand{display:flex;gap:13px;align-items:center}
 .logo{
-width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#5ce0c0);
+width:46px;height:46px;border-radius:15px;
+background:linear-gradient(135deg,var(--accent),#5ce0c0);
 display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900
 }
 .eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
@@ -33,8 +37,9 @@ display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900
 .field{margin:15px 0}
 .field label{display:block;font-size:12px;font-weight:750;color:#dbe4fa;margin-bottom:7px}
 .field input,.field textarea,.field select{
-width:100%;background:#0c1426;color:var(--text);border:1px solid var(--line);
-border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;outline:none
+width:100%;background:#0c1426;color:var(--text);
+border:1px solid var(--line);border-radius:11px;
+padding:11px 12px;font:inherit;font-size:14px;outline:none
 }
 .field textarea{resize:vertical;min-height:190px;line-height:1.5}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
@@ -43,8 +48,9 @@ border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;outline:none
 .checkrow input{accent-color:var(--accent);margin-top:2px}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .btn{
-border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;
-padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer;transition:.15s
+border:1px solid var(--line);background:var(--panel2);color:var(--text);
+border-radius:11px;padding:11px 14px;font-weight:750;font-size:13px;
+cursor:pointer;transition:.15s
 }
 .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
 .btn.primary{background:linear-gradient(120deg,var(--accent),#7666e8);border:0;color:#0b1020}
@@ -64,22 +70,30 @@ padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer;transition:.15s
 .smallbtn{font-size:11px;padding:8px 10px;border-radius:8px}
 .notice{color:var(--muted);font-size:11px;line-height:1.5;margin-top:14px}
 .toast{
-position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e4fff6;color:#07382b;
-border-radius:999px;padding:11px 17px;font-size:13px;font-weight:800;box-shadow:0 8px 25px #0005;
-display:none;z-index:5
+position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+background:#e4fff6;color:#07382b;border-radius:999px;
+padding:11px 17px;font-size:13px;font-weight:800;
+box-shadow:0 8px 25px #0005;display:none;z-index:5
 }
 .footer{text-align:center;color:#72809d;font-size:11px;margin-top:24px}
+
 @media(max-width:780px){
-.layout{grid-template-columns:1fr}.hero{align-items:flex-start}.pill{display:none}
-.panel{padding:17px}.field textarea{min-height:150px}
+.layout{grid-template-columns:1fr}
+.hero{align-items:flex-start}
+.pill{display:none}
+.panel{padding:17px}
+.field textarea{min-height:150px}
 }
 @media(max-width:420px){
-.grid2{grid-template-columns:1fr}.resulthead{align-items:flex-start;flex-direction:column}
+.grid2{grid-template-columns:1fr}
+.resulthead{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
+
 <body>
 <main class="wrap">
+
 <header class="hero">
 <div class="brand">
 <div class="logo">F</div>
@@ -93,6 +107,7 @@ display:none;z-index:5
 </header>
 
 <div class="layout">
+
 <section class="panel">
 <h2>01 · Configura tu historia</h2>
 <p class="sub">Pega tu relato y define cómo quieres que se vean las imágenes.</p>
@@ -106,13 +121,16 @@ display:none;z-index:5
 <div class="field">
 <label for="scenes">Número de escenas</label>
 <select id="scenes">
-<option>4</option><option selected>6</option><option>8</option><option>10</option>
-<option>12</option><option>15</option><option>20</option><option>25</option>
-<option>30</option><option>35</option><option>40</option><option>45</option>
-<option>50</option><option>55</option><option>60</option><option>65</option>
-<option>70</option><option>75</option><option>80</option><option>85</option><option>90</option>
+<option>4</option><option selected>6</option><option>8</option>
+<option>10</option><option>12</option><option>15</option>
+<option>20</option><option>25</option><option>30</option>
+<option>35</option><option>40</option><option>45</option>
+<option>50</option><option>55</option><option>60</option>
+<option>65</option><option>70</option><option>75</option>
+<option>80</option><option>85</option><option>90</option>
 </select>
 </div>
+
 <div class="field">
 <label for="ratio">Formato</label>
 <select id="ratio">
@@ -133,31 +151,36 @@ display:none;z-index:5
 <option value="realistic documentary photography, natural ambient lighting and colors">Documental realista</option>
 <option value="epic fantasy, volumetric lighting, magical atmosphere and intricate details">Fantasía épica</option>
 <option value="biblical_cinematic">Estilo bíblico cinematográfico</option>
-<option value="football_cinematic">Fútbol cinematográfico</option>
+<option value="football_cinematic">Fútbol cinematográfico ⚽</option>
+<option value="frutinovelas">Frutinovelas 🍓</option>
 </select>
 </div>
 
 <div class="field">
 <label for="character">Personaje principal / referencia de continuidad (opcional)</label>
-<input id="character" placeholder="Ej.: futbolista con uniforme azul y blanco, cabello corto">
+<input id="character" placeholder="Ej.: una fresa con vestido rojo y ojos expresivos">
 </div>
+
 <div class="field">
 <label for="setting">Ambiente y época (opcional)</label>
-<input id="setting" placeholder="Ej.: estadio profesional lleno, partido nocturno">
+<input id="setting" placeholder="Ej.: mansión elegante, jardín tropical, ciudad moderna">
 </div>
 
 <label class="checkrow">
 <input id="continuity" type="checkbox" checked>
 <span>Mantener consistencia del personaje, rostro, ropa, objetos y ambiente entre escenas.</span>
 </label>
+
 <label class="checkrow">
 <input id="reference" type="checkbox" checked>
 <span>Incluir instrucciones para utilizar la misma imagen de referencia adjunta en todas las escenas de Google Flow.</span>
 </label>
+
 <label class="checkrow">
 <input id="noText" type="checkbox" checked>
 <span>Evitar texto, subtítulos, letras, logotipos y marcas de agua dentro de las imágenes.</span>
 </label>
+
 <label class="checkrow">
 <input id="english" type="checkbox" checked>
 <span>Escribir las instrucciones visuales en inglés para el generador; conservar nombres y referencias del personaje.</span>
@@ -167,6 +190,7 @@ display:none;z-index:5
 <button class="btn primary" id="generate">✦ Generar prompts</button>
 <button class="btn soft" id="clear">Limpiar</button>
 </div>
+
 <p class="notice">
 Cada prompt será independiente. Podrás copiarlo y utilizarlo individualmente en Google Flow.
 Esta aplicación no se conecta con extensiones ni genera imágenes automáticamente.
@@ -181,10 +205,12 @@ Esta aplicación no se conecta con extensiones ni genera imágenes automáticame
 </div>
 <div class="count" id="count">0 escenas</div>
 </div>
+
 <div class="actions" style="margin:0 0 14px">
 <button class="btn" id="copyAll" disabled>Copiar todos</button>
 <button class="btn" id="download" disabled>Descargar .txt</button>
 </div>
+
 <div id="results">
 <div class="empty">
 <div class="big">▧</div>
@@ -194,6 +220,7 @@ Escribe una historia a la izquierda y pulsa “Generar prompts”.
 </div>
 </div>
 </section>
+
 </div>
 
 <div class="footer">Flow Storyboard · Generador independiente de prompts</div>
@@ -238,7 +265,9 @@ return out;
 
 // CONSTRUIR PROMPTS
 function buildPrompts(){
+
 const story = $('story').value.trim();
+
 if(!story){
 showToast('Primero pega o escribe una historia');
 $('story').focus();
@@ -251,85 +280,126 @@ const ratio = $('ratio').value;
 const style = $('style').value;
 const biblicalStyle = style === 'biblical_cinematic';
 const footballStyle = style === 'football_cinematic';
+const frutinovelasStyle = style === 'frutinovelas';
+
 const character = $('character').value.trim();
 const setting = $('setting').value.trim();
+
 const continuity = $('continuity').checked;
 const reference = $('reference').checked;
 const noText = $('noText').checked;
 const english = $('english').checked;
 
-const visualStyle = footballStyle
+// ESTILOS VISUALES
+const visualStyle = frutinovelasStyle
+? 'premium 3D animated fruit soap opera, anthropomorphic fruit characters with realistic fruit-shaped heads and expressive human-like bodies, highly detailed fruit textures, dramatic telenovela atmosphere, emotional storytelling, cinematic lighting, colorful environments, professional animated movie quality'
+
+: footballStyle
 ? 'premium cinematic football sports photography, ultra realistic professional football film aesthetic, dramatic stadium lighting, authentic athletic details, dynamic sports action, realistic skin textures, professional sports documentary quality'
+
 : biblicalStyle
 ? 'epic biblical cinematic film realism, historically inspired ancient Middle Eastern atmosphere, realistic materials and dramatic natural lighting'
+
 : style;
 
+// GENERAR CADA ESCENA
 prompts = chunks.map((chunk,i)=>{
 const parts = [];
 
 if(english){
+
 parts.push(`SCENE ${String(i+1).padStart(2,'0')} OF ${chunks.length}.`);
+
 parts.push(`Create a single cinematic image representing this exact story moment: ${chunk}`);
 
 if(reference){
 parts.push(`Use the attached reference image as the primary visual reference. Preserve the identity and recognizable appearance of the referenced character. Do not replace the character with a different person.`);
 }
+
 if(character){
 parts.push(`Main character: ${character}. Maintain the exact same facial features, age, hairstyle, body type and clothing.`);
 }
+
 if(setting){
 parts.push(`Setting and time: ${setting}.`);
 }
+
 if(continuity){
 parts.push(`STRICT VISUAL CONTINUITY: Maintain exactly the same character identity, facial appearance, hairstyle, wardrobe, accessories, props, environment and cinematic visual language across the entire sequence. Each image must look like it belongs to the same movie.`);
 }
+
 parts.push(`Composition: ${ratio} aspect ratio, clear focal subject, cinematic camera framing, layered foreground and background, expressive body language and natural perspective.`);
+
 parts.push(`Visual style: ${visualStyle}. High detail, coherent lighting, believable anatomy, professional cinematic quality.`);
 
+// FÚTBOL
 if(footballStyle){
 parts.push(`CINEMATIC FOOTBALL VISUAL STYLE: Create the visual atmosphere of a premium professional football documentary and an epic international football film. Use realistic professional football stadiums, perfectly maintained green pitches, packed grandstands, passionate supporters, stadium floodlights, dramatic nighttime matches and authentic football environments. Players must have realistic athletic physiques, natural football movements, detailed sports uniforms, matching team kits, football boots and authentic equipment. Show believable football actions such as dribbling, passing, shooting, defending, sprinting, goalkeeping, scoring and celebrating whenever the story moment requires them. Use dynamic low-angle sports photography, powerful close-ups, dramatic wide stadium shots, realistic motion frozen at the perfect moment, shallow depth of field, stadium atmosphere, subtle background blur, natural skin textures and professional sports cinematography. The football action must look physically believable, anatomically correct and authentic. Preserve the exact team colors, uniform design, player appearance and stadium identity throughout the sequence. Do not add unrelated players or change uniforms between scenes. No cartoon appearance, no video game graphics, no fantasy elements and no artificial-looking movements.`);
 }
 
+// BÍBLICO
 if(biblicalStyle){
 parts.push(`BIBLICAL CINEMATIC VISUAL STYLE: Create an epic biblical movie atmosphere inspired by the historical world of the Old and New Testament. Ancient Middle Eastern architecture, stone villages, mud-brick houses, ancient Jerusalem, deserts, mountains, valleys, olive groves and biblical landscapes. Historically inspired robes, tunics, cloaks, sandals, head coverings and authentic ancient fabrics. Natural earthy colors, warm golden sunlight, dramatic clouds, atmospheric dust, volumetric lighting and emotionally powerful cinematic compositions. Respect the historical period and geographical setting of the story. Use historically appropriate ancient Middle Eastern appearance, architecture, objects and clothing. No modern objects, no modern architecture, no contemporary clothing, no medieval European castles, no fantasy armor and no anachronistic elements.`);
+}
+
+// FRUTINOVELAS
+if(frutinovelasStyle){
+parts.push(`FRUIT SOAP OPERA VISUAL STYLE: Create a premium high-quality 3D animated fruit telenovela. All characters must be anthropomorphic fruits with distinctive fruit-shaped heads, recognizable natural fruit textures, expressive human-like eyes, mouths, eyebrows, arms and legs, and believable human-like bodies. Each fruit character must have a unique personality, facial identity, body proportions and recognizable clothing. Create dramatic soap opera storytelling with intense emotions, romantic tension, jealousy, betrayal, family conflicts, secrets, confrontations, heartbreak, reconciliation and emotional reactions whenever required by the story. Use exaggerated but believable facial expressions, expressive gestures, cinematic close-ups, dramatic camera angles and emotionally powerful compositions. Characters must interact naturally with each other and their environment. Use beautiful colorful locations, elegant houses, luxurious interiors, tropical gardens, city streets and visually rich environments according to the story. Apply professional 3D animated movie rendering, detailed materials, soft realistic shadows, cinematic depth of field, vibrant colors and sophisticated lighting. STRICT CHARACTER CONTINUITY: Preserve the exact same fruit type, head shape, fruit texture, facial features, body proportions, clothing, accessories and colors of every character throughout all scenes. Never change one fruit character into another fruit. No realistic human heads, no ordinary human characters, no flat illustrations, no 2D cartoons, no video game graphics.`);
 }
 
 if(noText){
 parts.push(`No visible text, captions, subtitles, typography, logos, watermarks or interface elements.`);
 }
+
 parts.push(`Generate ONE single standalone still image. No collage, no storyboard sheet, no split panels, no multiple frames. This scene must be understandable and usable independently without requiring a previous generated image.`);
 
 }else{
+
 parts.push(`ESCENA ${i+1} DE ${chunks.length}.`);
+
 parts.push(`Representa visualmente este momento exacto de la historia: ${chunk}`);
 
 if(reference){
 parts.push(`Utiliza la imagen de referencia adjunta como referencia visual principal. Conserva la identidad y apariencia reconocible del personaje. No lo sustituyas por otra persona.`);
 }
+
 if(character){
 parts.push(`Personaje principal: ${character}. Conserva exactamente sus rasgos faciales, edad, peinado, complexión y vestuario.`);
 }
+
 if(setting){
 parts.push(`Ambiente y época: ${setting}.`);
 }
+
 if(continuity){
 parts.push(`CONTINUIDAD VISUAL ESTRICTA: Mantén exactamente la misma identidad del personaje, rostro, peinado, vestuario, accesorios, objetos, ambiente y lenguaje cinematográfico en toda la secuencia. Todas las imágenes deben parecer parte de la misma película.`);
 }
+
 parts.push(`Composición: formato ${ratio}, sujeto principal claramente definido, encuadre cinematográfico, profundidad visual y perspectiva natural.`);
+
 parts.push(`Estilo visual: ${visualStyle}. Alto nivel de detalle, iluminación coherente, anatomía natural y calidad cinematográfica profesional.`);
 
+// FÚTBOL
 if(footballStyle){
 parts.push(`ESTILO VISUAL DE FÚTBOL CINEMATOGRÁFICO: Crea la atmósfera visual de un documental deportivo profesional de alto presupuesto y una película épica de fútbol internacional. Utiliza estadios profesionales realistas, césped verde perfectamente cuidado, graderías llenas de aficionados, hinchadas apasionadas, reflectores de estadio, partidos nocturnos dramáticos y ambientes auténticos de fútbol. Los futbolistas deben tener complexiones atléticas realistas, movimientos naturales, uniformes deportivos detallados, colores de equipo coherentes, botas de fútbol y equipamiento auténtico. Representa acciones creíbles como regates, pases, disparos, defensas, carreras, atajadas, goles y celebraciones cuando la historia lo requiera. Utiliza fotografía deportiva dinámica desde ángulos bajos, primeros planos impactantes, planos generales de estadios, momentos decisivos congelados en el instante perfecto, profundidad de campo cinematográfica, desenfoque natural del fondo, atmósfera de competición, texturas realistas de piel e iluminación profesional. Las acciones futbolísticas deben ser físicamente creíbles, anatómicamente correctas y auténticas. Conserva exactamente los colores de los equipos, diseño de los uniformes, apariencia de los jugadores e identidad del estadio durante toda la secuencia. No agregues jugadores ajenos a la escena ni cambies los uniformes entre escenas. Sin apariencia de caricatura, gráficos de videojuegos, elementos fantásticos ni movimientos artificiales.`);
 }
 
+// BÍBLICO
 if(biblicalStyle){
 parts.push(`ESTILO VISUAL BÍBLICO CINEMATOGRÁFICO: Crea una atmósfera de película bíblica épica inspirada en el mundo histórico del Antiguo y Nuevo Testamento. Arquitectura antigua de Oriente Medio, aldeas de piedra, casas de adobe, Jerusalén antigua, desiertos, montañas, valles, olivares y paisajes bíblicos. Túnicas, mantos, capas, sandalias, prendas de lino y vestimentas de época históricamente inspiradas. Colores naturales y terrosos, luz solar dorada, nubes dramáticas, polvo atmosférico, iluminación volumétrica y composiciones cinematográficas emocionalmente poderosas. Respeta la época histórica y el contexto geográfico de la historia. Utiliza apariencia, arquitectura, objetos y vestimentas apropiados para la antigüedad de Oriente Medio. Sin objetos modernos, arquitectura moderna, ropa contemporánea, castillos medievales europeos, armaduras fantásticas ni elementos fuera de época.`);
+}
+
+// FRUTINOVELAS
+if(frutinovelasStyle){
+parts.push(`ESTILO VISUAL DE FRUTINOVELAS: Crea una telenovela animada de frutas en animación 3D cinematográfica de alta calidad. Todos los personajes deben ser frutas antropomórficas con cabezas de frutas reconocibles, texturas naturales detalladas, ojos, bocas y cejas muy expresivas, brazos, piernas y cuerpos con proporciones humanas creíbles. Cada personaje debe tener una personalidad, identidad facial, proporciones corporales y vestuario propios y reconocibles. Crea historias dramáticas de telenovela con emociones intensas, tensión romántica, celos, traiciones, conflictos familiares, secretos, enfrentamientos, desamor, reconciliaciones y reacciones emocionales cuando la historia lo requiera. Utiliza expresiones faciales exageradas pero creíbles, gestos expresivos, primeros planos cinematográficos, ángulos dramáticos y composiciones emocionalmente poderosas. Los personajes deben interactuar naturalmente entre ellos y con su entorno. Utiliza escenarios hermosos y coloridos, casas elegantes, interiores lujosos, jardines tropicales, calles de ciudades y ambientes visualmente ricos según la historia. Aplica renderizado profesional de película animada 3D, materiales detallados, sombras realistas suaves, profundidad de campo cinematográfica, colores vibrantes e iluminación sofisticada. CONTINUIDAD ESTRICTA DE PERSONAJES: Conserva exactamente el mismo tipo de fruta, forma de cabeza, textura, rasgos faciales, proporciones corporales, vestuario, accesorios y colores de cada personaje durante todas las escenas. Nunca conviertas un personaje de una fruta en otra. Sin cabezas humanas realistas, sin personajes humanos convencionales, sin ilustraciones planas, sin caricaturas 2D y sin gráficos de videojuegos.`);
 }
 
 if(noText){
 parts.push(`Sin texto visible, subtítulos, letras, logotipos, marcas de agua ni elementos de interfaz.`);
 }
+
 parts.push(`Genera UNA sola imagen fija independiente. Sin collage, sin hojas de storyboard, sin paneles divididos ni múltiples fotogramas. La escena debe poder utilizarse individualmente sin necesitar una imagen anterior.`);
+
 }
 
 return parts.join(' ');
@@ -341,8 +411,11 @@ showToast(`${prompts.length} escenas generadas correctamente`);
 
 // MOSTRAR ESCENAS
 function render(){
+
 const root = $('results');
+
 $('count').textContent = `${prompts.length} escena${prompts.length===1?'':'s'}`;
+
 $('copyAll').disabled = !prompts.length;
 $('download').disabled = !prompts.length;
 
@@ -352,7 +425,9 @@ return;
 }
 
 root.innerHTML = '';
+
 prompts.forEach((p,i)=>{
+
 const card = document.createElement('article');
 card.className = 'scene';
 
@@ -360,6 +435,7 @@ const top = document.createElement('div');
 top.className = 'scene-top';
 
 const info = document.createElement('div');
+
 const title = document.createElement('div');
 title.className = 'scene-title';
 title.textContent = `ESCENA ${String(i+1).padStart(2,'0')}`;
@@ -394,68 +470,98 @@ numberBtn.addEventListener('click',()=>copyText(`ESCENA ${i+1}\n\n${p}`));
 actions.append(copyBtn,numberBtn);
 card.append(top,body,actions);
 root.append(card);
+
 });
 }
 
 // COPIAR TEXTO
 async function copyText(text){
+
 try{
 await navigator.clipboard.writeText(text);
 showToast('Prompt copiado correctamente');
+
 }catch(e){
+
 const t = document.createElement('textarea');
 t.value = text;
 document.body.append(t);
 t.select();
 document.execCommand('copy');
 t.remove();
+
 showToast('Prompt copiado correctamente');
 }
+
 }
 
-// COPIAR TODOS SIN SEPARADORES DECORATIVOS
+// COPIAR TODOS
 $('copyAll').addEventListener('click',()=>{
+
 const text = prompts.map((p,i)=>`ESCENA ${i+1}\n\n${p}`).join('\n\n');
+
 copyText(text);
+
 });
 
-// DESCARGAR TXT SIN LÍNEAS ENTRE ESCENAS
+// DESCARGAR TXT
 $('download').addEventListener('click',()=>{
+
 const text = prompts.map((p,i)=>`ESCENA ${i+1}\n\n${p}`).join('\n\n');
+
 const blob = new Blob([text],{type:'text/plain;charset=utf-8'});
 const url = URL.createObjectURL(blob);
+
 const a = document.createElement('a');
 a.href = url;
 a.download = 'prompts_google_flow.txt';
+
 document.body.append(a);
 a.click();
 a.remove();
+
 URL.revokeObjectURL(url);
+
 showToast('Archivo de prompts descargado');
+
 });
 
 // NOTIFICACIONES
 let toastTimer;
+
 function showToast(msg){
+
 const t = $('toast');
 t.textContent = msg;
 t.style.display = 'block';
+
 clearTimeout(toastTimer);
-toastTimer = setTimeout(()=>{t.style.display = 'none';},1900);
+
+toastTimer = setTimeout(()=>{
+t.style.display = 'none';
+},1900);
+
 }
 
 // BOTONES PRINCIPALES
 $('generate').addEventListener('click',buildPrompts);
 
 $('clear').addEventListener('click',()=>{
+
 if(!confirm('¿Limpiar la historia y todos los resultados?')) return;
+
 $('story').value = '';
 $('character').value = '';
 $('setting').value = '';
+
 prompts = [];
+
 render();
+
 showToast('Aplicación limpiada');
+
 });
+
 </script>
 </body>
 </html>
