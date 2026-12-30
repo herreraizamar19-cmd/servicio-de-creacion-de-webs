@@ -1,30 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flow Storyboard — Generador de prompts</title>
-
 <style>
-:root{
---bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#2b3954;
---text:#f3f6ff;--muted:#aab6cf;--accent:#9b8cff;--accent2:#67e8c2;
---danger:#ff8d9b;
-}
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#2b3954;--text:#f3f6ff;--muted:#aab6cf;--accent:#9b8cff;--accent2:#67e8c2;--danger:#ff8d9b}
 *{box-sizing:border-box}
-body{
-margin:0;background:radial-gradient(ellipse at top,#172344 0%,var(--bg) 58%);
-font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
-color:var(--text);min-height:100vh;
-}
+body{margin:0;background:radial-gradient(ellipse at top,#172344 0%,var(--bg) 58%);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
 .wrap{max-width:1200px;margin:auto;padding:28px 18px 50px}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
 .brand{display:flex;gap:13px;align-items:center}
-.logo{
-width:46px;height:46px;border-radius:15px;
-background:linear-gradient(135deg,var(--accent),#5ce0c0);
-display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900
-}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#5ce0c0);display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900}
 .eyebrow{color:var(--accent2);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .hero h1{font-size:clamp(24px,4vw,36px);margin:3px 0}
 .hero p{margin:0;color:var(--muted);font-size:14px}
@@ -35,22 +23,14 @@ display:grid;place-items:center;color:#0b1020;font-size:23px;font-weight:900
 .sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
 .field{margin:15px 0}
 .field label{display:block;font-size:12px;font-weight:750;color:#dbe4fa;margin-bottom:7px}
-.field input,.field textarea,.field select{
-width:100%;background:#0c1426;color:var(--text);
-border:1px solid var(--line);border-radius:11px;
-padding:11px 12px;font:inherit;font-size:14px;outline:none
-}
+.field input,.field textarea,.field select{width:100%;background:#0c1426;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
 .field textarea{resize:vertical;min-height:190px;line-height:1.5}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .checkrow{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:12px;line-height:1.45;margin:13px 0}
 .checkrow input{accent-color:var(--accent);margin-top:2px}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.btn{
-border:1px solid var(--line);background:var(--panel2);color:var(--text);
-border-radius:11px;padding:11px 14px;font-weight:750;font-size:13px;
-cursor:pointer;transition:.15s
-}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:11px 14px;font-weight:750;font-size:13px;cursor:pointer;transition:.15s}
 .btn:hover{transform:translateY(-1px);border-color:var(--accent)}
 .btn.primary{background:linear-gradient(120deg,var(--accent),#7666e8);border:0;color:#0b1020}
 .btn.soft{background:transparent}
@@ -68,40 +48,19 @@ cursor:pointer;transition:.15s
 .scene-actions{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 14px}
 .smallbtn{font-size:11px;padding:8px 10px;border-radius:8px}
 .notice{color:var(--muted);font-size:11px;line-height:1.5;margin-top:14px}
-.toast{
-position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-background:#e4fff6;color:#07382b;border-radius:999px;
-padding:11px 17px;font-size:13px;font-weight:800;
-box-shadow:0 8px 25px #0005;display:none;z-index:5
-}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e4fff6;color:#07382b;border-radius:999px;padding:11px 17px;font-size:13px;font-weight:800;box-shadow:0 8px 25px #0005;display:none;z-index:5}
 .footer{text-align:center;color:#72809d;font-size:11px;margin-top:24px}
-.music-box{
-display:none;background:#17223a;border:1px solid #51477f;
-border-radius:15px;padding:15px;margin:16px 0
-}
+.music-box{display:none;background:#17223a;border:1px solid #51477f;border-radius:15px;padding:15px;margin:16px 0}
 .music-box h3{margin:0 0 5px;font-size:14px;color:var(--accent2)}
 .music-box p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 12px}
-.music-tag{
-display:inline-block;background:#302b53;color:#d9d1ff;
-border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
-}
-@media(max-width:780px){
-.layout{grid-template-columns:1fr}
-.hero{align-items:flex-start}
-.pill{display:none}
-.panel{padding:17px}
-.field textarea{min-height:150px}
-}
-@media(max-width:420px){
-.grid2{grid-template-columns:1fr}
-.resulthead{align-items:flex-start;flex-direction:column}
-}
+.music-tag{display:inline-block;background:#302b53;color:#d9d1ff;border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px}
+.mode-help{background:#101b30;border:1px solid #344363;border-radius:10px;padding:11px;color:var(--muted);font-size:11px;line-height:1.5;margin-top:8px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.hero{align-items:flex-start}.pill{display:none}.panel{padding:17px}.field textarea{min-height:150px}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}.resulthead{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
-
 <body>
 <main class="wrap">
-
 <header class="hero">
 <div class="brand">
 <div class="logo">F</div>
@@ -115,7 +74,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 </header>
 
 <div class="layout">
-
 <section class="panel">
 <h2>01 · Configura tu historia</h2>
 <p class="sub">Pega tu relato y define cómo quieres convertirlo en imágenes o música.</p>
@@ -153,7 +111,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 <option value="90">90 escenas</option>
 </select>
 </div>
-
 <div class="field">
 <label for="ratio">Formato</label>
 <select id="ratio">
@@ -161,6 +118,18 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 <option value="horizontal 16:9">Horizontal 16:9</option>
 <option value="cuadrado 1:1">Cuadrado 1:1</option>
 </select>
+</div>
+</div>
+
+<div class="field" id="deliveryField">
+<label for="deliveryMode">Interpretación del texto</label>
+<select id="deliveryMode">
+<option value="auto" selected>Automático: detectar monólogo o diálogos</option>
+<option value="monologue">Monólogo: una sola voz cuenta todo</option>
+<option value="dialogue">Diálogos: respetar las frases entre comillas</option>
+</select>
+<div class="mode-help" id="deliveryHelp">
+Automático: si el texto tiene diálogos entre comillas, los reconoce. Si no tiene comillas, lo interpreta como un monólogo completo.
 </div>
 </div>
 
@@ -181,12 +150,10 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 </select>
 </div>
 
-<!-- CONTROLES EXCLUSIVOS DE HISTORIA CANTADA -->
 <div class="music-box" id="musicOptions">
-<div class="music-tag">NUEVA FUNCIÓN MUSICAL</div>
+<div class="music-tag">FUNCIÓN MUSICAL</div>
 <h3>🎵 Convierte tu historia en una canción</h3>
 <p>La historia se transformará en una letra cantada, con introducción, versos, coro y final. El resultado estará en español.</p>
-
 <div class="field">
 <label for="genre">Género musical</label>
 <select id="genre">
@@ -207,7 +174,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 <option value="Telenovela musical dramática">Telenovela musical</option>
 </select>
 </div>
-
 <div class="grid2">
 <div class="field">
 <label for="voice">Tipo de voz</label>
@@ -219,7 +185,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 <option value="Voz principal con coro">Voz principal y coro</option>
 </select>
 </div>
-
 <div class="field">
 <label for="duration">Duración aproximada</label>
 <select id="duration">
@@ -231,7 +196,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 </select>
 </div>
 </div>
-
 <div class="field">
 <label for="songType">Forma de contar la historia</label>
 <select id="songType">
@@ -242,7 +206,6 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 <option value="Canción narrativa con introducción, versos, coro, puente y desenlace">Historia musical cinematográfica</option>
 </select>
 </div>
-
 <div class="field">
 <label for="mood">Emoción principal</label>
 <select id="mood">
@@ -260,74 +223,44 @@ border-radius:7px;padding:5px 8px;font-size:10px;margin-bottom:9px
 
 <div class="field" id="characterField">
 <label for="character">Personaje principal / referencia de continuidad (opcional)</label>
-<input id="character" placeholder="Ej.: una joven con vestido rojo y cabello largo">
+<input id="character" placeholder="Ej.: un hombre de cabello oscuro y camisa negra">
 </div>
-
-<div class="field">
+<div class="field" id="settingField">
 <label for="setting">Ambiente y época (opcional)</label>
 <input id="setting" placeholder="Ej.: mansión elegante, jardín tropical, ciudad moderna">
 </div>
 
-<label class="checkrow" id="continuityRow">
-<input id="continuity" type="checkbox" checked>
-<span>Mantener consistencia del personaje, rostro, ropa, objetos y ambiente entre escenas.</span>
-</label>
-
-<label class="checkrow" id="referenceRow">
-<input id="reference" type="checkbox" checked>
-<span>Incluir instrucciones para utilizar la misma imagen de referencia adjunta en todas las escenas de Google Flow.</span>
-</label>
-
-<label class="checkrow" id="noTextRow">
-<input id="noText" type="checkbox" checked>
-<span>Evitar texto, subtítulos, letras, logotipos y marcas de agua dentro de las imágenes.</span>
-</label>
-
-<label class="checkrow" id="englishRow">
-<input id="english" type="checkbox" checked>
-<span>Escribir las instrucciones visuales en inglés para el generador; conservar nombres y referencias del personaje.</span>
-</label>
+<label class="checkrow" id="continuityRow"><input id="continuity" type="checkbox" checked><span>Mantener consistencia del personaje, rostro, ropa, objetos y ambiente entre escenas.</span></label>
+<label class="checkrow" id="referenceRow"><input id="reference" type="checkbox" checked><span>Incluir instrucciones para utilizar la misma imagen de referencia adjunta en todas las escenas de Google Flow.</span></label>
+<label class="checkrow" id="noTextRow"><input id="noText" type="checkbox" checked><span>Evitar texto, subtítulos, letras, logotipos y marcas de agua dentro de las imágenes.</span></label>
+<label class="checkrow" id="englishRow"><input id="english" type="checkbox" checked><span>Escribir las instrucciones visuales en inglés para el generador; conservar los diálogos en español.</span></label>
 
 <div class="actions">
 <button class="btn primary" id="generate">✦ Generar prompts</button>
 <button class="btn soft" id="clear">Limpiar</button>
 </div>
-
-<p class="notice" id="appNotice">
-Cada prompt será independiente. Podrás copiarlo y utilizarlo individualmente en Google Flow.
-Esta aplicación no se conecta con extensiones ni genera imágenes automáticamente.
-</p>
+<p class="notice" id="appNotice">Cada escena tendrá el texto hablado que le corresponde, un prompt de imagen y otro de animación.</p>
 </section>
 
 <section class="panel">
 <div class="resulthead">
 <div>
-<h2 id="resultTitle">02 · Prompts de imagen</h2>
-<p class="sub" id="resultSubtitle" style="margin:5px 0 0">Cada tarjeta contiene una escena independiente lista para utilizar.</p>
+<h2 id="resultTitle">02 · Prompts de imagen y animación</h2>
+<p class="sub" id="resultSubtitle" style="margin:5px 0 0">Cada escena conserva su parte de la historia.</p>
 </div>
 <div class="count" id="count">0 escenas</div>
 </div>
-
 <div class="actions" style="margin:0 0 14px">
 <button class="btn" id="copyAll" disabled>Copiar todos</button>
 <button class="btn" id="download" disabled>Descargar .txt</button>
 </div>
-
 <div id="results">
-<div class="empty">
-<div class="big">▧</div>
-<strong>Tus resultados aparecerán aquí</strong>
-<br>
-Escribe una historia a la izquierda y pulsa “Generar prompts”.
-</div>
+<div class="empty"><div class="big">▧</div><strong>Tus resultados aparecerán aquí</strong><br>Escribe una historia a la izquierda y pulsa “Generar prompts”.</div>
 </div>
 </section>
-
 </div>
-
-<div class="footer">Flow Storyboard · Generador independiente de prompts</div>
+<div class="footer">Flow Storyboard · Generador independiente de prompts visuales y musicales</div>
 </main>
-
 <div class="toast" id="toast">Copiado al portapapeles</div>
 
 <script>
@@ -337,160 +270,255 @@ let isSongMode = false;
 
 function updateMode(){
 const song = $('style').value === 'history_song';
-
 $('musicOptions').style.display = song ? 'block' : 'none';
 $('sceneField').style.display = song ? 'none' : 'block';
-
+$('deliveryField').style.display = song ? 'none' : 'block';
 $('characterField').style.display = song ? 'none' : 'block';
-$('setting').parentElement.style.display = song ? 'none' : 'block';
-
+$('settingField').style.display = song ? 'none' : 'block';
 $('continuityRow').style.display = song ? 'none' : 'flex';
 $('referenceRow').style.display = song ? 'none' : 'flex';
 $('noTextRow').style.display = song ? 'none' : 'flex';
 $('englishRow').style.display = song ? 'none' : 'flex';
-
 $('generate').textContent = song ? '🎵 Crear historia cantada' : '✦ Generar prompts';
-
-$('resultTitle').textContent = song ? '02 · Tu canción' : '02 · Prompts de imagen';
-
-$('resultSubtitle').textContent = song
-? 'Letra completa y prompt musical listos para utilizar.'
-: 'Cada tarjeta contiene una escena independiente lista para utilizar.';
-
+$('resultTitle').textContent = song ? '02 · Tu canción' : '02 · Prompts de imagen y animación';
+$('resultSubtitle').textContent = song ? 'Letra completa y prompt musical listos para utilizar.' : 'Cada escena incluye texto hablado, imagen y animación.';
 $('appNotice').textContent = song
 ? 'La aplicación crea la letra y las instrucciones musicales. Para generar el audio, copia el prompt en una plataforma musical compatible, como Suno o Udio.'
-: 'Cada prompt será independiente. Podrás copiarlo y utilizarlo individualmente en Google Flow. Esta aplicación no se conecta con extensiones ni genera imágenes automáticamente.';
+: 'El modo automático detecta diálogos entre comillas o asigna el texto completo a un narrador cuando se trata de un monólogo.';
 }
-
 $('style').addEventListener('change',updateMode);
 
-// DIVIDIR HISTORIA EN ESCENAS
+$('deliveryMode').addEventListener('change',()=>{
+const mode=$('deliveryMode').value;
+const messages={
+auto:'Detecta frases entre comillas como diálogos. Si no encuentra ninguna, convierte todo el fragmento de cada escena en un monólogo hablado.',
+monologue:'Una sola voz interpreta literalmente todo el texto de cada escena. No agrega otros interlocutores ni inventa frases.',
+dialogue:'Utiliza las frases entre comillas como diálogos. Si el texto no contiene frases entrecomilladas, lo asigna a un narrador para no perder el contenido.'
+};
+$('deliveryHelp').textContent=messages[mode];
+});
+
+// DIVIDIR LA HISTORIA EN ESCENAS
 function splitStory(text,n){
-const clean = text.replace(/\s+/g,' ').trim();
-if(!clean) return [];
+const clean=text.replace(/\s+/g,' ').trim();
+if(!clean)return [];
+if(n===1)return [clean];
 
-// Una escena: conservar la historia completa en un único prompt.
-if(n === 1) return [clean];
-
-const sentences = (clean.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [clean])
+const sentences=(clean.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[clean])
 .map(s=>s.trim()).filter(Boolean);
 
-if(sentences.length >= n){
-const groups = Array.from({length:n},()=>[]);
-sentences.forEach((sentence,i)=>{
-const index = Math.min(n-1,Math.floor(i*n/sentences.length));
+if(sentences.length>=n){
+const groups=Array.from({length:n},()=>[]);
+let total=sentences.reduce((sum,s)=>sum+s.split(/\s+/).length,0);
+let current=0;
+sentences.forEach(sentence=>{
+let index=Math.min(n-1,Math.floor(current/Math.max(1,total/n)));
 groups[index].push(sentence);
+current+=sentence.split(/\s+/).length;
 });
-return groups.map(g=>g.join(' ').trim());
+return groups.map(g=>g.join(' ').trim()).filter(Boolean);
 }
 
-const words = clean.split(' ');
-const out = [];
-let pos = 0;
-const base = Math.floor(words.length/n);
-const extra = words.length%n;
-
+const words=clean.split(' ');
+const out=[];
+let pos=0;
+const base=Math.floor(words.length/n);
+const extra=words.length%n;
 for(let i=0;i<n;i++){
-let size = base + (i<extra ? 1 : 0);
-out.push(words.slice(pos,pos+size).join(' '));
-pos += size;
+const size=base+(i<extra?1:0);
+if(size>0)out.push(words.slice(pos,pos+size).join(' '));
+pos+=size;
 }
 return out;
 }
 
-// DIVIDIR TEXTO PARA CONSTRUIR LA LETRA
-function splitIntoSongParts(text){
-const sentences = (text.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [text])
-.map(s=>s.trim()).filter(Boolean);
-
-if(sentences.length <= 1){
-const words = text.split(/\s+/);
-const groups = [];
-const size = Math.ceil(words.length/4);
-
-for(let i=0;i<words.length;i+=size){
-groups.push(words.slice(i,i+size).join(' '));
+// RECONOCER DIÁLOGOS ENTRECOMILLADOS
+function extractDialogue(text){
+const patterns=[
+/«([^»]+)»/g,
+/“([^”]+)”/g,
+/"([^"]+)"/g,
+/‘([^’]+)’/g,
+/'([^']+)'/g
+];
+const found=[];
+patterns.forEach(regex=>{
+let match;
+while((match=regex.exec(text))!==null){
+const value=match[1].trim();
+if(value&&!found.includes(value))found.push(value);
 }
+});
+return found;
+}
+
+// DETECTAR EMOCIONES
+function detectEmotion(text){
+const t=text.toLowerCase();
+const rules=[
+{words:['traición','engañ','mentira','falso','falsa','cinismo','descaro','desleal','hipocresía','hipócrita'],emotion:'IRONÍA Y DESCONFIANZA: voz masculina o femenina firme, tono reflexivo con ironía contenida. Mirada inteligente, expresión seria y gestos medidos. No gritar; transmitir que el personaje conoce la verdad.'},
+{words:['odio','furioso','furiosa','cállate','basta','jamás','vete','enoj','rabia'],emotion:'ENOJO: voz intensa, firme y tensa; cejas fruncidas, mandíbula firme y gestos de indignación.'},
+{words:['lloro','lágrima','triste','perdón','perdí','soledad','abandono','dolor','extraño','murió','muerte'],emotion:'TRISTEZA: voz quebrada y suave, ritmo pausado, mirada caída y expresión de dolor.'},
+{words:['amor','te quiero','te amo','corazón','beso','románt','querida','querido'],emotion:'AMOR: voz cálida y emotiva, mirada afectuosa, sonrisa suave y gestos delicados.'},
+{words:['increíble','no puedo creer','descubrí','descubriste','sorpres'],emotion:'SORPRESA: voz espontánea, ojos abiertos, cejas levantadas y reacción facial clara.'},
+{words:['miedo','terror','peligro','ayuda','escapa','monstruo','amenaza'],emotion:'MIEDO: voz temblorosa o urgente, respiración contenida, ojos atentos y cuerpo tenso.'},
+{words:['feliz','alegría','gracias','ganamos','victoria','sonríe','fiesta'],emotion:'ALEGRÍA: voz animada, sonrisa natural, ojos brillantes y movimientos expresivos.'},
+{words:['por favor','suplico','ruego','ayúdame','perdóname'],emotion:'SÚPLICA: voz vulnerable y urgente, mirada insistente y gestos de petición.'},
+{words:['desaparecer','desapareceré','irme','adiós','silencio','callado','callada'],emotion:'FIRMEZA Y DETERMINACIÓN: voz serena, segura y controlada. Pausas intencionales, mirada fija y movimientos tranquilos.'}
+];
+for(const rule of rules){
+if(rule.words.some(word=>t.includes(word)))return rule.emotion;
+}
+return 'EMOCIÓN NATURAL: interpreta el texto según su contexto, con entonación expresiva, gestos coherentes y actuación creíble. No exageres si la situación no lo requiere.';
+}
+
+// PREPARAR LA INTERPRETACIÓN HABLADA DE CADA ESCENA
+function getSpeechPlan(chunk){
+const mode=$('deliveryMode').value;
+const quoted=extractDialogue(chunk);
+const useMonologue=mode==='monologue'||(mode==='auto'&&quoted.length===0)|| (mode==='dialogue'&&quoted.length===0);
+
+if(useMonologue){
+return {
+type:'MONÓLOGO',
+text:chunk,
+speaker:'UN SOLO NARRADOR / PROTAGONISTA',
+direction:'La misma persona protagonista o narrador debe pronunciar todo este fragmento como un monólogo continuo. No repartir el texto entre otros personajes. No crear conversaciones, respuestas ni voces adicionales. Si el protagonista aparece en pantalla, debe mover los labios sincronizados con cada palabra. Si la escena muestra al protagonista de espaldas o en planos de ambiente, utilizar su voz en off sin inventar otro hablante.',
+voice:'Mantener una sola voz durante todas las escenas: misma identidad vocal, mismo género de voz, edad aparente, acento latinoamericano, timbre y estilo de interpretación.',
+emotion:detectEmotion(chunk)
+};
+}
+
+return {
+type:'DIÁLOGO',
+text:quoted.join('\n'),
+speaker:'PERSONAJES IDENTIFICADOS EN EL TEXTO',
+direction:'Respetar las intervenciones originales entre comillas y su orden. No inventar quién habla. Si aparece el nombre de un personaje asociado expresamente a una frase, conservar esa atribución. Los personajes que no tienen una intervención asignada no deben hablar.',
+voice:'Cada personaje conserva la misma identidad vocal, timbre, edad aparente y acento durante todas las escenas.',
+emotion:detectEmotion(chunk)
+};
+}
+
+// INSTRUCCIONES PARA EL TEXTO HABLADO
+function buildDialogueInstructions(chunk,english){
+const speech=getSpeechPlan(chunk);
+const language=english
+?'Write visual and technical directions in English, but keep all spoken words exactly in Spanish.'
+:'Escribe todas las instrucciones en español y conserva las palabras habladas exactamente en español.';
+
+return `
+TIPO DE INTERPRETACIÓN: ${speech.type}
+
+TEXTO HABLADO EXACTO DE ESTA ESCENA:
+${speech.text}
+
+QUIÉN HABLA:
+${speech.speaker}
+
+DIRECCIÓN DE VOZ Y ACTUACIÓN:
+${speech.direction}
+
+CONTINUIDAD VOCAL:
+${speech.voice}
+
+EMOCIÓN:
+${speech.emotion}
+
+REGLAS OBLIGATORIAS:
+- Pronunciar exactamente el texto asignado a esta escena.
+- No cambiar, corregir, resumir, traducir ni eliminar palabras.
+- No agregar frases, saludos, respuestas, comentarios ni conversaciones.
+- Respetar los signos de puntuación y las pausas naturales.
+- Mantener el español latinoamericano.
+- No hacer que un personaje secundario pronuncie el texto del protagonista.
+- La voz debe sonar natural, humana y expresiva.
+- No sustituir el texto hablado por una descripción de la escena.
+
+${language}
+`;
+}
+
+// SUGERIR TÍTULO
+function suggestTitle(text){
+const clean=text.replace(/[¿?¡!.,;:]/g,'').trim();
+return clean.split(/\s+/).slice(0,6).join(' ').slice(0,48)||'Una historia para cantar';
+}
+
+// DIVIDIR TEXTO PARA LA CANCIÓN
+function splitIntoSongParts(text){
+const sentences=(text.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[text])
+.map(s=>s.trim()).filter(Boolean);
+if(sentences.length<=1){
+const words=text.split(/\s+/);
+const size=Math.max(1,Math.ceil(words.length/4));
+const groups=[];
+for(let i=0;i<words.length;i+=size)groups.push(words.slice(i,i+size).join(' '));
 return groups;
 }
-
-const groups = [[],[],[],[]];
-
+const groups=[[],[],[],[]];
 sentences.forEach((sentence,index)=>{
-const groupIndex = Math.min(3,Math.floor(index*4/sentences.length));
-groups[groupIndex].push(sentence);
+groups[Math.min(3,Math.floor(index*4/sentences.length))].push(sentence);
 });
-
-return groups.map(group=>group.join(' ')).filter(Boolean);
+return groups.map(g=>g.join(' ')).filter(Boolean);
 }
 
 // CREAR HISTORIA CANTADA
 function buildSong(){
-const story = $('story').value.trim();
+const story=$('story').value.trim();
+if(!story){showToast('Primero escribe o pega tu historia');$('story').focus();return;}
 
-if(!story){
-showToast('Primero escribe o pega tu historia');
-$('story').focus();
-return;
-}
-
-const genre = $('genre').value;
-const voice = $('voice').value;
-const duration = $('duration').value;
-const songType = $('songType').value;
-const mood = $('mood').value;
-
-const parts = splitIntoSongParts(story);
-
-const firstPart = parts[0] || story;
-const secondPart = parts[1] || '';
-const thirdPart = parts[2] || '';
-const fourthPart = parts[3] || '';
+const genre=$('genre').value;
+const voice=$('voice').value;
+const duration=$('duration').value;
+const songType=$('songType').value;
+const mood=$('mood').value;
+const parts=splitIntoSongParts(story);
 
 function makeLines(text){
-if(!text) return '';
-const sentences = (text.match(/[^.!?…]+(?:[.!?…]+|$)/g) || [text])
+if(!text)return '';
+const sentences=(text.match(/[^.!?…]+(?:[.!?…]+|$)/g)||[text])
 .map(s=>s.trim()).filter(Boolean);
-
 return sentences.map(sentence=>{
-const words = sentence.split(/\s+/);
-const lines = [];
-for(let i=0;i<words.length;i+=7){
-lines.push(words.slice(i,i+7).join(' '));
-}
+const words=sentence.split(/\s+/);
+const lines=[];
+for(let i=0;i<words.length;i+=7)lines.push(words.slice(i,i+7).join(' '));
 return lines.join('\n');
 }).join('\n');
 }
 
-const chorusTheme = firstPart.split(/\s+/).slice(0,12).join(' ');
+const first=parts[0]||story;
+const second=parts[1]||'';
+const third=parts[2]||'';
+const fourth=parts[3]||'';
+const chorus=first.split(/\s+/).slice(0,12).join(' ');
 
-const lyric = `TÍTULO: ${suggestTitle(story)}
+const lyric=`TÍTULO: ${suggestTitle(story)}
 
 [INTRODUCCIÓN CANTADA]
 (La voz comienza suavemente, creando expectativa. La música introduce el ambiente emocional de la historia.)
 
-${makeLines(firstPart)}
+${makeLines(first)}
 
 [VERSO 1]
-${makeLines(secondPart || firstPart)}
+${makeLines(second||first)}
 
 [CORO]
-${chorusTheme}
+${chorus}
 Esta historia tiene algo que contar,
 una emoción que no se puede olvidar.
 Que se escuche fuerte esta canción,
 que cada palabra llegue al corazón.
 
 [VERSO 2]
-${makeLines(thirdPart || secondPart || firstPart)}
+${makeLines(third||second||first)}
 
 [PUENTE]
 (La música cambia de intensidad. La interpretación se vuelve más emotiva y expresiva.)
 
-${makeLines(fourthPart || thirdPart || secondPart || firstPart)}
+${makeLines(fourth||third||second||first)}
 
 [CORO FINAL]
-${chorusTheme}
+${chorus}
 Esta historia tiene algo que contar,
 una emoción que no se puede olvidar.
 Que se escuche fuerte esta canción,
@@ -499,290 +527,254 @@ que cada palabra llegue al corazón.
 [FINAL CANTADO]
 (La voz termina de forma emotiva y musical. La melodía cierra suavemente.)`;
 
-const musicPrompt = `Create a complete original Spanish-language song based on the story and lyrics provided.
+const musicPrompt=`Create a complete original Spanish-language song based on the story and lyrics provided.
 
 IMPORTANT VOCAL INSTRUCTION:
-This must be a REAL SUNG SONG from beginning to end. Sing every lyric. Do not read the story aloud. Do not use spoken narration. Do not turn the lyrics into dialogue spoken without melody. The introduction must also be sung or performed musically, and the ending must be sung.
+This must be a REAL SUNG SONG from beginning to end. Sing every lyric. Do not read the story aloud. Do not use spoken narration. Do not turn the lyrics into dialogue spoken without melody.
 
-MUSICAL STYLE:
-${genre}.
-
-VOCALS:
-${voice}. Sing clearly in natural Latin American Spanish. Use expressive vocal delivery, emotional phrasing, natural pronunciation and memorable melodic lines.
-
-STORYTELLING FORMAT:
-${songType}.
-
-EMOTIONAL ATMOSPHERE:
-${mood}.
-
-DURATION:
-Approximately ${duration}.
+MUSICAL STYLE: ${genre}.
+VOCALS: ${voice}. Sing clearly in natural Latin American Spanish.
+STORYTELLING FORMAT: ${songType}.
+EMOTIONAL ATMOSPHERE: ${mood}.
+DURATION: Approximately ${duration}.
 
 ARRANGEMENT:
-Begin with a musical introduction that establishes the atmosphere. Continue with a melodic first verse, a memorable and catchy chorus, a second verse that advances the story, an emotional musical bridge, a powerful final chorus and a satisfying sung ending.
-
-PRODUCTION:
-Professional studio recording, polished vocal mix, rich musical arrangement, balanced instruments, expressive dynamics, memorable melody and clear Spanish lyrics. The music must support the emotions and events of the story.
+Musical introduction, melodic verses, memorable chorus, emotional bridge, powerful final chorus and satisfying sung ending.
 
 STORY ACCURACY:
-Preserve the important events, characters, relationships and ending of the original story. Do not invent major events or change the meaning. Make the lyrics flow naturally and sound like a real song, not a list of sentences.
+Preserve the important events, characters, relationships and ending of the original story. Do not invent major events or change the meaning. Keep the original dialogue and important phrases wherever possible.
 
 LYRICS:
-Use the complete Spanish lyrics supplied below. Keep the story understandable and sing all sections.
+Sing the complete Spanish lyrics supplied below. Keep the story understandable.
 
 ${lyric}`;
 
-prompts = [
-`LETRA COMPLETA DE LA HISTORIA CANTADA
-
-${lyric}`,
-`PROMPT MUSICAL PARA GENERAR EL AUDIO
-
-${musicPrompt}`
+prompts=[
+`LETRA COMPLETA DE LA HISTORIA CANTADA\n\n${lyric}`,
+`PROMPT MUSICAL PARA GENERAR EL AUDIO\n\n${musicPrompt}`
 ];
-
-isSongMode = true;
+isSongMode=true;
 render();
 showToast('¡Tu historia cantada está lista!');
 }
 
-// SUGERIR TÍTULO
-function suggestTitle(text){
-const clean = text.replace(/[¿?¡!.,;:]/g,'').trim();
-const words = clean.split(/\s+/).slice(0,6);
-let title = words.join(' ');
-
-if(title.length > 48){
-title = title.slice(0,48).trim();
-}
-return title || 'Una historia para cantar';
-}
-
 // CONSTRUIR PROMPTS VISUALES
 function buildPrompts(){
-if($('style').value === 'history_song'){
-buildSong();
-return;
-}
+if($('style').value==='history_song'){buildSong();return;}
 
-const story = $('story').value.trim();
+const story=$('story').value.trim();
+if(!story){showToast('Primero pega o escribe una historia');$('story').focus();return;}
 
-if(!story){
-showToast('Primero pega o escribe una historia');
-$('story').focus();
-return;
-}
+const n=Number($('scenes').value);
+const chunks=splitStory(story,n);
+const ratio=$('ratio').value;
+const style=$('style').value;
+const biblical=style==='biblical_cinematic';
+const football=style==='football_cinematic';
+const fruit=style==='frutinovelas';
+const roblox=style==='roblox';
+const character=$('character').value.trim();
+const setting=$('setting').value.trim();
+const continuity=$('continuity').checked;
+const reference=$('reference').checked;
+const noText=$('noText').checked;
+const english=$('english').checked;
 
-const n = Number($('scenes').value);
-const chunks = splitStory(story,n);
-const ratio = $('ratio').value;
-const style = $('style').value;
+const visualStyle=roblox
+?'premium Roblox-inspired 3D animation, iconic blocky characters, square heads, rectangular torsos, colorful avatar clothing, expressive simple faces, polished plastic-like materials, cinematic lighting'
+:fruit
+?'premium 3D animated fruit soap opera, anthropomorphic fruit characters with realistic fruit-shaped heads, expressive human-like bodies, detailed fruit textures, dramatic telenovela atmosphere, cinematic lighting'
+:football
+?'premium cinematic football sports photography, realistic professional football stadiums, dramatic stadium lighting, authentic athletic details, dynamic sports action'
+:biblical
+?'epic biblical cinematic film realism, historically inspired ancient Middle Eastern atmosphere, realistic materials and dramatic natural lighting'
+:style;
 
-const biblicalStyle = style === 'biblical_cinematic';
-const footballStyle = style === 'football_cinematic';
-const frutinovelasStyle = style === 'frutinovelas';
-const robloxStyle = style === 'roblox';
+const specialStyle=roblox
+?`ROBLOX STYLE: Every character must retain recognizable blocky Roblox proportions, square or rectangular heads, rectangular torsos, geometric arms and legs, colorful avatar clothing and polished plastic-like materials. Never turn the avatars into realistic humans. Maintain identical avatar designs in every scene.`
+:fruit
+?`FRUIT SOAP OPERA STYLE: All characters must be anthropomorphic fruits with recognizable fruit-shaped heads, natural fruit textures, expressive human-like eyes and mouths, arms, legs and distinct clothing. Preserve each character's exact fruit type, face, body, colors, accessories and clothing in every scene. Never change one fruit character into another. Use dramatic telenovela expressions and cinematic 3D animation.`
+:football
+?`FOOTBALL STYLE: Use authentic professional football stadiums, realistic athletic players, detailed team uniforms, football boots, natural sports movements and dramatic sports cinematography. Preserve team colors, uniforms and player identity.`
+:biblical
+?`BIBLICAL STYLE: Use historically inspired ancient Middle Eastern architecture, stone villages, deserts, mountains, olive groves, ancient clothing, tunics, robes, sandals and natural earthy colors. No modern objects, contemporary clothing or anachronisms.`
+:'';
 
-const character = $('character').value.trim();
-const setting = $('setting').value.trim();
+prompts=chunks.map((chunk,i)=>{
+const dialogue=buildDialogueInstructions(chunk,english);
+const speech=getSpeechPlan(chunk);
+const sceneNumber=String(i+1).padStart(2,'0');
 
-const continuity = $('continuity').checked;
-const reference = $('reference').checked;
-const noText = $('noText').checked;
-const english = $('english').checked;
+const referenceInstruction=reference
+?'Use the attached reference image as the primary visual reference. Preserve the exact recognizable identity and appearance of the referenced character. Do not replace the character with someone else.'
+:'';
 
-const visualStyle = robloxStyle
-? 'premium Roblox-inspired 3D animation, iconic blocky characters, square heads, rectangular torsos, block-shaped arms and legs, colorful avatar clothing, expressive simple faces, polished plastic-like materials, immersive 3D game environments, cinematic lighting, high-quality rendering'
-: frutinovelasStyle
-? 'premium 3D animated fruit soap opera, anthropomorphic fruit characters with realistic fruit-shaped heads and expressive human-like bodies, highly detailed fruit textures, dramatic telenovela atmosphere, emotional storytelling, cinematic lighting, colorful environments, professional animated movie quality'
-: footballStyle
-? 'premium cinematic football sports photography, ultra realistic professional football film aesthetic, dramatic stadium lighting, authentic athletic details, dynamic sports action, realistic skin textures, professional sports documentary quality'
-: biblicalStyle
-? 'epic biblical cinematic film realism, historically inspired ancient Middle Eastern atmosphere, realistic materials and dramatic natural lighting'
-: style;
+const characterInstruction=character
+?'MAIN CHARACTER: '+character+'. Preserve the exact same facial features, age, hairstyle, body type and clothing.'
+:'';
 
-prompts = chunks.map((chunk,i)=>{
-const parts = [];
+const settingInstruction=setting
+?'SETTING AND PERIOD: '+setting+'.'
+:'';
+
+const continuityInstruction=continuity
+?'Maintain the same character identities, faces, hairstyles, clothing, accessories, props, environment and visual style throughout every scene.'
+:'';
+
+const noTextInstruction=noText
+?'No visible text, captions, subtitles, typography, logos or watermarks.'
+:'';
+
+const speechLines=speech.text;
+
+const animationEnglish=`ANIMATION PROMPT:
+Animate the exact moment represented in the image. Keep the same characters, faces, clothing, location and visual design. Use natural body movement, realistic facial expressions, blinking, eye contact and appropriate hand gestures.
+
+SPEAKER AND LIP SYNC:
+${speech.direction}
+
+The assigned speaker must visibly speak with accurate synchronized lip movement whenever shown on screen. If the voice is a voice-over, the visible characters must not pretend to speak. Other characters may react silently with facial expressions and body language, but must not move their lips as if delivering dialogue.
+
+VOICE PERFORMANCE:
+${speech.voice}
+${speech.emotion}
+
+EXACT SPOKEN WORDS IN SPANISH:
+${speechLines}
+
+Do not translate, paraphrase, shorten, repeat or add words. Preserve the original Spanish text exactly. No improvised speech, no extra narration and no additional conversations.`;
+
+const animationSpanish=`PROMPT DE ANIMACIÓN:
+Anima exactamente el momento representado en la imagen. Conserva los mismos personajes, rostros, vestuario, ubicación y diseño visual. Utiliza movimientos corporales naturales, expresiones faciales creíbles, parpadeo, contacto visual y gestos apropiados.
+
+QUIÉN HABLA Y SINCRONIZACIÓN LABIAL:
+${speech.direction}
+
+El hablante asignado debe mover los labios de forma sincronizada con sus palabras cuando aparezca en pantalla. Si se utiliza voz en off, los personajes visibles no deben fingir que están hablando. Los demás personajes pueden reaccionar en silencio mediante expresiones y lenguaje corporal, pero no deben mover los labios como si pronunciaran el texto.
+
+INTERPRETACIÓN DE LA VOZ:
+${speech.voice}
+${speech.emotion}
+
+PALABRAS EXACTAS HABLADAS EN ESPAÑOL:
+${speechLines}
+
+No traduzcas, parafrasees, acortes, repitas ni agregues palabras. Conserva exactamente el texto original en español. Sin frases improvisadas, narración adicional ni conversaciones nuevas.`;
+
+let imagePrompt;
+let animationPrompt;
 
 if(english){
-parts.push(`SCENE ${String(i+1).padStart(2,'0')} OF ${chunks.length}.`);
-parts.push(`Create a single cinematic image representing this exact story moment: ${chunk}`);
+imagePrompt=`SCENE ${sceneNumber} OF ${chunks.length}.
+Create ONE cinematic still image representing this exact story moment:
+${chunk}
 
-if(reference){
-parts.push(`Use the attached reference image as the primary visual reference. Preserve the identity and recognizable appearance of the referenced character. Do not replace the character with a different person.`);
-}
+VISUAL STYLE: ${visualStyle}.
+${specialStyle}
 
-if(character){
-parts.push(`Main character: ${character}. Maintain the exact same facial features, age, hairstyle, body type and clothing.`);
-}
+${referenceInstruction}
+${characterInstruction}
+${settingInstruction}
+${continuityInstruction}
 
-if(setting){
-parts.push(`Setting and time: ${setting}.`);
-}
+COMPOSITION: ${ratio} aspect ratio, cinematic camera framing, clear focal subject, expressive body language, natural perspective and professional lighting.
 
-if(continuity){
-parts.push(`STRICT VISUAL CONTINUITY: Maintain exactly the same character identity, facial appearance, hairstyle, wardrobe, accessories, props, environment and cinematic visual language across the entire sequence. Each image must look like it belongs to the same movie.`);
-}
+${noTextInstruction}
 
-parts.push(`Composition: ${ratio} aspect ratio, clear focal subject, cinematic camera framing, layered foreground and background, expressive body language and natural perspective.`);
-parts.push(`Visual style: ${visualStyle}. High detail, coherent lighting, believable anatomy, professional cinematic quality.`);
+Create one single standalone still image. No collage, storyboard sheet, split panels or multiple frames.
 
-if(robloxStyle){
-parts.push(`ROBLOX 3D ANIMATION STYLE: Create a high-quality cinematic 3D animated scene inspired by the iconic Roblox visual universe. All human characters must have recognizable blocky Roblox proportions: square or rectangular heads, rectangular torsos, block-shaped arms and legs, geometric hands and feet. Use colorful clothing, recognizable Roblox avatar designs, smooth plastic-like materials and polished 3D rendering. Characters must have simple but expressive eyes, eyebrows and mouths while preserving the distinctive Roblox aesthetic. Environments should resemble immersive 3D Roblox worlds, including colorful houses, streets, schools, cities, gardens and other locations appropriate to the story. Use cinematic lighting, realistic shadows, beautiful environmental details, depth of field and professional animation quality. STRICT CHARACTER CONTINUITY: Preserve the exact same avatar identity, head shape, face, hairstyle, clothing colors, body proportions and accessories throughout every scene. Do not transform characters into realistic humans or other animation styles. No photorealistic human anatomy, no 2D illustrations, no flat cartoons and no unrelated visual styles.`);
-}
-
-if(footballStyle){
-parts.push(`CINEMATIC FOOTBALL VISUAL STYLE: Create the visual atmosphere of a premium professional football documentary and an epic international football film. Use realistic professional football stadiums, perfectly maintained green pitches, packed grandstands, passionate supporters, stadium floodlights, dramatic nighttime matches and authentic football environments. Players must have realistic athletic physiques, natural football movements, detailed sports uniforms, matching team kits, football boots and authentic equipment. Show believable football actions such as dribbling, passing, shooting, defending, sprinting, goalkeeping, scoring and celebrating whenever the story moment requires them. Use dynamic low-angle sports photography, powerful close-ups, dramatic wide stadium shots, realistic motion frozen at the perfect moment, shallow depth of field, stadium atmosphere, subtle background blur, natural skin textures and professional sports cinematography. The football action must look physically believable, anatomically correct and authentic. Preserve the exact team colors, uniform design, player appearance and stadium identity throughout the sequence. Do not add unrelated players or change uniforms between scenes. No cartoon appearance, no video game graphics, no fantasy elements and no artificial-looking movements.`);
-}
-
-if(biblicalStyle){
-parts.push(`BIBLICAL CINEMATIC VISUAL STYLE: Create an epic biblical movie atmosphere inspired by the historical world of the Old and New Testament. Ancient Middle Eastern architecture, stone villages, mud-brick houses, ancient Jerusalem, deserts, mountains, valleys, olive groves and biblical landscapes. Historically inspired robes, tunics, cloaks, sandals, head coverings and authentic ancient fabrics. Natural earthy colors, warm golden sunlight, dramatic clouds, atmospheric dust, volumetric lighting and emotionally powerful cinematic compositions. Respect the historical period and geographical setting of the story. Use historically appropriate ancient Middle Eastern appearance, architecture, objects and clothing. No modern objects, no modern architecture, no contemporary clothing, no medieval European castles, no fantasy armor and no anachronistic elements.`);
-}
-
-if(frutinovelasStyle){
-parts.push(`FRUIT SOAP OPERA VISUAL STYLE: Create a premium high-quality 3D animated fruit telenovela. All characters must be anthropomorphic fruits with distinctive fruit-shaped heads, recognizable natural fruit textures, expressive human-like eyes, mouths, eyebrows, arms and legs, and believable human-like bodies. Each fruit character must have a unique personality, facial identity, body proportions and recognizable clothing. Create dramatic soap opera storytelling with intense emotions, romantic tension, jealousy, betrayal, family conflicts, secrets, confrontations, heartbreak, reconciliation and emotional reactions whenever required by the story. Use exaggerated but believable facial expressions, expressive gestures, cinematic close-ups, dramatic camera angles and emotionally powerful compositions. Characters must interact naturally with each other and their environment. Use beautiful colorful locations, elegant houses, luxurious interiors, tropical gardens, city streets and visually rich environments according to the story. Apply professional 3D animated movie rendering, detailed materials, soft realistic shadows, cinematic depth of field, vibrant colors and sophisticated lighting. STRICT CHARACTER CONTINUITY: Preserve the exact same fruit type, head shape, fruit texture, facial features, body proportions, clothing, accessories and colors of every character throughout all scenes. Never change one fruit character into another fruit. No realistic human heads, no ordinary human characters, no flat illustrations, no 2D cartoons, no video game graphics.`);
-}
-
-if(noText){
-parts.push(`No visible text, captions, subtitles, typography, logos, watermarks or interface elements.`);
-}
-
-parts.push(`Generate ONE single standalone still image. No collage, no storyboard sheet, no split panels, no multiple frames. This scene must be understandable and usable independently without requiring a previous generated image.`);
-
+${dialogue}`;
+animationPrompt=animationEnglish;
 }else{
-parts.push(`ESCENA ${i+1} DE ${chunks.length}.`);
-parts.push(`Representa visualmente este momento exacto de la historia: ${chunk}`);
+imagePrompt=`ESCENA ${sceneNumber} DE ${chunks.length}.
+Crea UNA sola imagen cinematográfica que represente este momento exacto de la historia:
+${chunk}
 
-if(reference){
-parts.push(`Utiliza la imagen de referencia adjunta como referencia visual principal. Conserva la identidad y apariencia reconocible del personaje. No lo sustituyas por otra persona.`);
+ESTILO VISUAL: ${visualStyle}.
+${specialStyle}
+
+${referenceInstruction}
+${characterInstruction}
+${settingInstruction}
+${continuityInstruction}
+
+COMPOSICIÓN: formato ${ratio}, encuadre cinematográfico, sujeto principal claro, lenguaje corporal expresivo, perspectiva natural e iluminación profesional.
+
+${noTextInstruction}
+
+Genera una sola imagen fija independiente. Sin collage, sin storyboard, sin paneles divididos ni múltiples fotogramas.
+
+${dialogue}`;
+animationPrompt=animationSpanish;
 }
 
-if(character){
-parts.push(`Personaje principal: ${character}. Conserva exactamente sus rasgos faciales, edad, peinado, complexión y vestuario.`);
-}
+return `========================================
+ESCENA ${sceneNumber} DE ${chunks.length}
+TIPO: ${speech.type}
+========================================
 
-if(setting){
-parts.push(`Ambiente y época: ${setting}.`);
-}
+PROMPT DE IMAGEN:
+${imagePrompt}
 
-if(continuity){
-parts.push(`CONTINUIDAD VISUAL ESTRICTA: Mantén exactamente la misma identidad del personaje, rostro, peinado, vestuario, accesorios, objetos, ambiente y lenguaje cinematográfico en toda la secuencia. Todas las imágenes deben parecer parte de la misma película.`);
-}
+========================================
+PROMPT DE ANIMACIÓN:
+========================================
 
-parts.push(`Composición: formato ${ratio}, sujeto principal claramente definido, encuadre cinematográfico, profundidad visual y perspectiva natural.`);
-parts.push(`Estilo visual: ${visualStyle}. Alto nivel de detalle, iluminación coherente, anatomía natural y calidad cinematográfica profesional.`);
-
-if(robloxStyle){
-parts.push(`ESTILO DE ANIMACIÓN 3D ROBLOX: Crea una escena animada cinematográfica de alta calidad inspirada en el icónico universo visual de Roblox. Todos los personajes humanos deben tener las proporciones geométricas características de Roblox: cabezas cuadradas o rectangulares, rostros sencillos y expresivos, torsos rectangulares, brazos y piernas geométricos, manos y pies de apariencia cúbica. Utiliza ropa colorida, diseños reconocibles de avatares Roblox, materiales suaves con apariencia de plástico y renderizado 3D pulido. Los personajes deben tener ojos, cejas y bocas expresivas, conservando siempre la estética característica de Roblox. Los escenarios deben parecer mundos 3D inmersivos de Roblox, incluyendo casas coloridas, calles, escuelas, ciudades, jardines y otros lugares apropiados para la historia. Utiliza iluminación cinematográfica, sombras naturales, detalles ambientales, profundidad de campo y calidad profesional de animación. CONTINUIDAD ESTRICTA DE PERSONAJES: Conserva exactamente la misma identidad del avatar, forma de cabeza, rostro, peinado, colores de vestuario, proporciones corporales y accesorios en todas las escenas. No conviertas los personajes en humanos realistas ni en otros estilos de animación. Sin anatomía humana fotorrealista, ilustraciones 2D, caricaturas planas ni estilos visuales ajenos a Roblox.`);
-}
-
-if(footballStyle){
-parts.push(`ESTILO VISUAL DE FÚTBOL CINEMATOGRÁFICO: Crea la atmósfera visual de un documental deportivo profesional de alto presupuesto y una película épica de fútbol internacional. Utiliza estadios profesionales realistas, césped verde perfectamente cuidado, graderías llenas de aficionados, hinchadas apasionadas, reflectores de estadio, partidos nocturnos dramáticos y ambientes auténticos de fútbol. Los futbolistas deben tener complexiones atléticas realistas, movimientos naturales, uniformes deportivos detallados, colores de equipo coherentes, botas de fútbol y equipamiento auténtico. Representa acciones creíbles como regates, pases, disparos, defensas, carreras, atajadas, goles y celebraciones cuando la historia lo requiera. Utiliza fotografía deportiva dinámica desde ángulos bajos, primeros planos impactantes, planos generales de estadios, momentos decisivos congelados en el instante perfecto, profundidad de campo cinematográfica, desenfoque natural del fondo, atmósfera de competición, texturas realistas de piel e iluminación profesional. Las acciones futbolísticas deben ser físicamente creíbles, anatómicamente correctas y auténticas. Conserva exactamente los colores de los equipos, diseño de los uniformes, apariencia de los jugadores e identidad del estadio durante toda la secuencia. No agregues jugadores ajenos a la escena ni cambies los uniformes entre escenas. Sin apariencia de caricatura, gráficos de videojuegos, elementos fantásticos ni movimientos artificiales.`);
-}
-
-if(biblicalStyle){
-parts.push(`ESTILO VISUAL BÍBLICO CINEMATOGRÁFICO: Crea una atmósfera de película bíblica épica inspirada en el mundo histórico del Antiguo y Nuevo Testamento. Arquitectura antigua de Oriente Medio, aldeas de piedra, casas de adobe, Jerusalén antigua, desiertos, montañas, valles, olivares y paisajes bíblicos. Túnicas, mantos, capas, sandalias, prendas de lino y vestimentas de época históricamente inspiradas. Colores naturales y terrosos, luz solar dorada, nubes dramáticas, polvo atmosférico, iluminación volumétrica y composiciones cinematográficas emocionalmente poderosas. Respeta la época histórica y el contexto geográfico de la historia. Utiliza apariencia, arquitectura, objetos y vestimentas apropiados para la antigüedad de Oriente Medio. Sin objetos modernos, arquitectura moderna, ropa contemporánea, castillos medievales europeos, armaduras fantásticas ni elementos fuera de época.`);
-}
-
-if(frutinovelasStyle){
-parts.push(`ESTILO VISUAL DE FRUTINOVELAS: Crea una telenovela animada de frutas en animación 3D cinematográfica de alta calidad. Todos los personajes deben ser frutas antropomórficas con cabezas de frutas reconocibles, texturas naturales detalladas, ojos, bocas y cejas muy expresivas, brazos, piernas y cuerpos con proporciones humanas creíbles. Cada personaje debe tener una personalidad, identidad facial, proporciones corporales y vestuario propios y reconocibles. Crea historias dramáticas de telenovela con emociones intensas, tensión romántica, celos, traiciones, conflictos familiares, secretos, enfrentamientos, desamor, reconciliaciones y reacciones emocionales cuando la historia lo requiera. Utiliza expresiones faciales exageradas pero creíbles, gestos expresivos, primeros planos cinematográficos, ángulos dramáticos y composiciones emocionalmente poderosas. Los personajes deben interactuar naturalmente entre ellos y con su entorno. Utiliza escenarios hermosos y coloridos, casas elegantes, interiores lujosos, jardines tropicales, calles de ciudades y ambientes visualmente ricos según la historia. Aplica renderizado profesional de película animada 3D, materiales detallados, sombras realistas suaves, profundidad de campo cinematográfica, colores vibrantes e iluminación sofisticada. CONTINUIDAD ESTRICTA DE PERSONAJES: Conserva exactamente el mismo tipo de fruta, forma de cabeza, textura, rasgos faciales, proporciones corporales, vestuario, accesorios y colores de cada personaje durante todas las escenas. Nunca conviertas un personaje de una fruta en otra. Sin cabezas humanas realistas, sin personajes humanos convencionales, sin ilustraciones planas, sin caricaturas 2D y sin gráficos de videojuegos.`);
-}
-
-if(noText){
-parts.push(`Sin texto visible, subtítulos, letras, logotipos, marcas de agua ni elementos de interfaz.`);
-}
-
-parts.push(`Genera UNA sola imagen fija independiente. Sin collage, sin hojas de storyboard, sin paneles divididos ni múltiples fotogramas. La escena debe poder utilizarse individualmente sin necesitar una imagen anterior.`);
-}
-
-return parts.join(' ');
+${animationPrompt}`;
 });
 
-isSongMode = false;
+isSongMode=false;
 render();
 showToast(`${prompts.length} escenas generadas correctamente`);
 }
 
-// SUGERIR TÍTULO
-function suggestTitle(text){
-const clean = text.replace(/[¿?¡!.,;:]/g,'').trim();
-const words = clean.split(/\s+/).slice(0,6);
-let title = words.join(' ');
-
-if(title.length > 48){
-title = title.slice(0,48).trim();
-}
-return title || 'Una historia para cantar';
-}
-
 // MOSTRAR RESULTADOS
 function render(){
-const root = $('results');
-
-$('count').textContent = isSongMode
-? '2 resultados musicales'
-: `${prompts.length} escena${prompts.length===1?'':'s'}`;
-
-$('copyAll').disabled = !prompts.length;
-$('download').disabled = !prompts.length;
+const root=$('results');
+$('count').textContent=isSongMode?'2 resultados musicales':`${prompts.length} escena${prompts.length===1?'':'s'}`;
+$('copyAll').disabled=!prompts.length;
+$('download').disabled=!prompts.length;
 
 if(!prompts.length){
-root.innerHTML = `<div class="empty"><div class="big">▧</div><strong>Tus resultados aparecerán aquí</strong><br>Escribe una historia a la izquierda y pulsa “Generar prompts”.</div>`;
+root.innerHTML='<div class="empty"><div class="big">▧</div><strong>Tus resultados aparecerán aquí</strong><br>Escribe tu historia y pulsa “Generar prompts”.</div>';
 return;
 }
 
-root.innerHTML = '';
-
+root.innerHTML='';
 prompts.forEach((p,i)=>{
-const card = document.createElement('article');
-card.className = 'scene';
-
-const top = document.createElement('div');
-top.className = 'scene-top';
-
-const info = document.createElement('div');
-const title = document.createElement('div');
-title.className = 'scene-title';
-
-if(isSongMode){
-title.textContent = i===0 ? '🎤 LETRA COMPLETA DE LA CANCIÓN' : '🎧 PROMPT PARA GENERAR LA MÚSICA';
-}else{
-title.textContent = `ESCENA ${String(i+1).padStart(2,'0')}`;
-}
-
-const meta = document.createElement('div');
-meta.className = 'scene-meta';
-meta.textContent = isSongMode
-? (i===0 ? 'Letra en español · Lista para revisar' : 'Instrucciones musicales · Copiar en Suno o Udio')
-: `Prompt independiente · ${$('ratio').value}`;
-
+const card=document.createElement('article');
+card.className='scene';
+const top=document.createElement('div');
+top.className='scene-top';
+const info=document.createElement('div');
+const title=document.createElement('div');
+title.className='scene-title';
+title.textContent=isSongMode
+?(i===0?'🎤 LETRA COMPLETA DE LA CANCIÓN':'🎧 PROMPT PARA GENERAR LA MÚSICA')
+:`🎬 ESCENA ${String(i+1).padStart(2,'0')}`;
+const meta=document.createElement('div');
+meta.className='scene-meta';
+meta.textContent=isSongMode
+?(i===0?'Letra en español · Lista para revisar':'Instrucciones musicales · Copiar en Suno o Udio')
+:`Texto hablado + imagen + animación · ${$('ratio').value}`;
 info.append(title,meta);
 top.append(info);
 
-const body = document.createElement('div');
-body.className = 'scene-body';
-
-const para = document.createElement('p');
-para.textContent = p;
+const body=document.createElement('div');
+body.className='scene-body';
+const para=document.createElement('p');
+para.textContent=p;
 body.append(para);
 
-const actions = document.createElement('div');
-actions.className = 'scene-actions';
-
-const copyBtn = document.createElement('button');
-copyBtn.className = 'btn smallbtn';
-copyBtn.textContent = isSongMode
-? (i===0 ? 'Copiar letra' : 'Copiar prompt musical')
-: 'Copiar para Flow';
+const actions=document.createElement('div');
+actions.className='scene-actions';
+const copyBtn=document.createElement('button');
+copyBtn.className='btn smallbtn';
+copyBtn.textContent=isSongMode
+?(i===0?'Copiar letra':'Copiar prompt musical')
+:'Copiar escena completa';
 copyBtn.addEventListener('click',()=>copyText(p));
-
-const numberBtn = document.createElement('button');
-numberBtn.className = 'btn smallbtn';
-numberBtn.textContent = 'Copiar completo';
-numberBtn.addEventListener('click',()=>copyText(p));
-
-actions.append(copyBtn,numberBtn);
+actions.append(copyBtn);
 card.append(top,body,actions);
 root.append(card);
 });
@@ -794,8 +786,8 @@ try{
 await navigator.clipboard.writeText(text);
 showToast('Copiado correctamente');
 }catch(e){
-const t = document.createElement('textarea');
-t.value = text;
+const t=document.createElement('textarea');
+t.value=text;
 document.body.append(t);
 t.select();
 document.execCommand('copy');
@@ -806,73 +798,54 @@ showToast('Copiado correctamente');
 
 // COPIAR TODOS
 $('copyAll').addEventListener('click',()=>{
-const text = prompts.map((p,i)=>{
-if(isSongMode){
-return `${i===0?'LETRA COMPLETA':'PROMPT MUSICAL'}\n\n${p}`;
-}
-return `ESCENA ${i+1}\n\n${p}`;
-}).join('\n\n-----------------------------\n\n');
-
+const text=prompts.map((p,i)=>isSongMode
+?`${i===0?'LETRA COMPLETA':'PROMPT MUSICAL'}\n\n${p}`
+:`ESCENA ${i+1}\n\n${p}`).join('\n\n-----------------------------\n\n');
 copyText(text);
 });
 
 // DESCARGAR TXT
 $('download').addEventListener('click',()=>{
-const text = prompts.map((p,i)=>{
-if(isSongMode){
-return `${i===0?'LETRA COMPLETA DE LA CANCIÓN':'PROMPT PARA GENERAR LA MÚSICA'}\n\n${p}`;
-}
-return `ESCENA ${i+1}\n\n${p}`;
-}).join('\n\n-----------------------------\n\n');
-
-const blob = new Blob([text],{type:'text/plain;charset=utf-8'});
-const url = URL.createObjectURL(blob);
-
-const a = document.createElement('a');
-a.href = url;
-a.download = isSongMode ? 'historia_cantada.txt' : 'prompts_google_flow.txt';
-
+const text=prompts.map((p,i)=>isSongMode
+?`${i===0?'LETRA COMPLETA DE LA CANCIÓN':'PROMPT PARA GENERAR LA MÚSICA'}\n\n${p}`
+:`ESCENA ${i+1}\n\n${p}`).join('\n\n-----------------------------\n\n');
+const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;
+a.download=isSongMode?'historia_cantada.txt':'prompts_google_flow.txt';
 document.body.append(a);
 a.click();
 a.remove();
-
 URL.revokeObjectURL(url);
 showToast('Archivo descargado');
 });
 
 // NOTIFICACIONES
 let toastTimer;
-
 function showToast(msg){
-const t = $('toast');
-t.textContent = msg;
-t.style.display = 'block';
-
+const t=$('toast');
+t.textContent=msg;
+t.style.display='block';
 clearTimeout(toastTimer);
-toastTimer = setTimeout(()=>{
-t.style.display = 'none';
-},2200);
+toastTimer=setTimeout(()=>{t.style.display='none';},2200);
 }
 
 // BOTONES PRINCIPALES
 $('generate').addEventListener('click',buildPrompts);
-
 $('clear').addEventListener('click',()=>{
-if(!confirm('¿Limpiar la historia y todos los resultados?')) return;
-
-$('story').value = '';
-$('character').value = '';
-$('setting').value = '';
-
-prompts = [];
-isSongMode = false;
-
+if(!confirm('¿Limpiar la historia y todos los resultados?'))return;
+$('story').value='';
+$('character').value='';
+$('setting').value='';
+prompts=[];
+isSongMode=false;
 render();
 updateMode();
 showToast('Aplicación limpiada');
 });
 
-// INICIAR CONFIGURACIÓN
+// INICIAR
 updateMode();
 </script>
 </body>
